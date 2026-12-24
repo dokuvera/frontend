@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seoHead } from "@/data/site";
 import { Hero } from "@/components/home/Hero";
+import { DemoDashboard } from "@/components/home/DemoDashboard";
 import { TrustSection } from "@/components/home/TrustSection";
 import { About } from "@/components/home/About";
 import { Features } from "@/components/home/Features";
@@ -11,24 +13,14 @@ import { FAQ } from "@/components/home/FAQ";
 import { Contact } from "@/components/home/Contact";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Dokuvera — Smarter Document Management Starts Here." },
-      {
-        name: "description",
-        content:
-          "Dokuvera centralizes documents, structured information, validation and approval workflows in one workspace.",
-      },
-      { property: "og:title", content: "Dokuvera — Intelligent Document Management" },
-      {
-        property: "og:description",
-        content:
-          "Centralize documents, validate information and coordinate approvals in one structured platform.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    seoHead({
+      title: "Dokuvera Smarter Document Management",
+      description:
+        "Dokuvera centralizes documents, validation, and approval workflows in one secure workspace.",
+      path: "/",
+      keywords: "document management, document processing, workflow automation, approval workflows",
+    }),
   component: Index,
 });
 
@@ -40,6 +32,7 @@ function Index() {
       <About />
       <Features />
       <Workflow />
+      <DemoDashboard />
       <Capabilities />
       <Testimonials />
       <Pricing />

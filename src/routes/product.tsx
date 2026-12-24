@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seoHead } from "@/data/site";
 import {
   ProductHero,
   ProductCapabilities,
@@ -9,24 +10,14 @@ import {
 } from "@/components/product/ProductSections";
 
 export const Route = createFileRoute("/product")({
-  head: () => ({
-    meta: [
-      { title: "Product — Dokuvera" },
-      {
-        name: "description",
-        content:
-          "Bring documents, structured information, validation, and approvals together in one clear workspace with Dokuveras.",
-      },
-      { property: "og:title", content: "Product — Dokuvera" },
-      {
-        property: "og:description",
-        content:
-          "A clearer way to organize documents, manage information, and move reviews forward.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    seoHead({
+      title: "Product Dokuvera",
+      description:
+        "Explore Dokuvera's document management, information structuring, validation, and approval workspace.",
+      path: "/product",
+      keywords: "document management, information management, validation, approvals, Dokuvera",
+    }),
   component: Product,
 });
 

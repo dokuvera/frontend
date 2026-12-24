@@ -150,7 +150,7 @@ export function ProductCapabilities() {
             The whole document journey, <span className="text-primary">in view.</span>
           </h2>
           <p className="max-w-lg text-muted-foreground">
-            Dokuveras connects the practical work around business documents—organizing them,
+            Dokuveras connects the practical work around business documents-organizing them,
             managing the information they carry, and making review easier to follow.
           </p>
         </div>

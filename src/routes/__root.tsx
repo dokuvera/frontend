@@ -15,6 +15,8 @@ import favicon from "@/assets/Favicon.png";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Navbar } from "@/components/common/Navbar";
 import { Footer } from "@/components/common/Footer";
+import { CookieBanner } from "@/components/common/CookieBanner";
+import { TawkChat } from "@/components/common/TawkChat";
 
 function NotFoundComponent() {
   return (
@@ -78,18 +80,25 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dokuvera — Intelligent Document Management" },
-      { name: "description", content: "Dokuvera centralizes documents, structured information, validation and approval workflows." },
+      { title: "Dokuvera Intelligent Document Management" },
+      {
+        name: "description",
+        content:
+          "Dokuvera centralizes documents, structured information, validation and approval workflows.",
+      },
       { name: "author", content: "Dokuvera" },
-      { property: "og:title", content: "Dokuvera — Intelligent Document Management" },
-      { property: "og:description", content: "Dokuvera centralizes documents, structured information, validation and approval workflows." },
+      { name: "robots", content: "index, follow" },
+      { property: "og:title", content: "Dokuvera Intelligent Document Management" },
+      {
+        property: "og:description",
+        content:
+          "Dokuvera centralizes documents, structured information, validation and approval workflows.",
+      },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Dokuvera" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -100,7 +109,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: favicon, type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@300;400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@300;400;500;600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -134,6 +146,8 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <CookieBanner />
+      <TawkChat />
     </QueryClientProvider>
   );
 }

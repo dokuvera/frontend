@@ -19,25 +19,25 @@ export function Hero() {
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/80 to-background/10" />
         <div className="absolute inset-0 -z-10 bg-glow opacity-60" />
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-12 pt-32 sm:pt-36 lg:grid-cols-[1.5fr_1fr] lg:pb-16">
-          <div>
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-10 pt-28 sm:gap-10 sm:px-6 sm:pb-12 sm:pt-36 lg:grid-cols-[1.5fr_1fr] lg:pb-16">
+          <div className="min-w-0">
             <SectionLabel>Intelligent Document Processing</SectionLabel>
             <motion.h1
               initial={reduce ? false : { opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 text-5xl font-light uppercase leading-[0.92] tracking-tight sm:text-7xl lg:text-[5.5rem]"
+              className="mt-6 break-words text-[clamp(2.2rem,8.5vw,4.75rem)] font-light uppercase leading-[0.92] tracking-tight"
             >
               Smarter Document Management
               <br />
               <span className="font-semibold italic text-primary">Starts Here.</span>
             </motion.h1>
-            <p className="mt-8 max-w-md text-base text-muted-foreground">
+            <p className="mt-6 max-w-md text-sm text-muted-foreground sm:mt-8 sm:text-base">
               Transform the way your organization manages digital documents. Centralize document
               information, coordinate validation workflows, and streamline reviews through one
               structured platform.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-3">
               <Link to="/product">
                 <PillInner>Explore Platform</PillInner>
               </Link>
@@ -46,30 +46,30 @@ export function Hero() {
               </Link>
             </div>
           </div>
-          <div className="flex flex-col justify-end gap-4 sm:flex-row lg:flex-col lg:items-end">
+          <div className="flex min-w-0 flex-col justify-end gap-3 sm:flex-row sm:gap-4 lg:flex-col lg:items-end">
             <motion.div
               animate={float}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="w-full max-w-xs rounded-3xl bg-card p-5 text-card-foreground"
+              className="w-full max-w-xs rounded-3xl bg-card p-4 text-card-foreground sm:p-5"
             >
-              <FileCheck2 className="h-6 w-6 text-primary" />
-              <p className="mt-6 font-display text-2xl font-semibold leading-tight">
+              <FileCheck2 className="h-5 w-5 text-primary sm:h-6 sm:w-6" />
+              <p className="mt-4 font-display text-xl font-semibold leading-tight sm:mt-6 sm:text-2xl">
                 Validate before you approve
               </p>
-              <p className="mt-2 text-sm opacity-70">
+              <p className="mt-2 text-xs opacity-70 sm:text-sm">
                 Configurable checks flag missing or inconsistent details.
               </p>
             </motion.div>
             <motion.div
               animate={float}
               transition={{ duration: 7, delay: 1, repeat: Infinity, ease: "easeInOut" }}
-              className="w-full max-w-xs rounded-3xl border border-border bg-background/50 p-5 backdrop-blur-md"
+              className="w-full max-w-xs rounded-3xl border border-border bg-background/50 p-4 backdrop-blur-md sm:p-5"
             >
-              <Layers className="h-6 w-6 text-primary" />
-              <p className="mt-6 font-display text-2xl font-semibold leading-tight">
+              <Layers className="h-5 w-5 text-primary sm:h-6 sm:w-6" />
+              <p className="mt-4 font-display text-xl font-semibold leading-tight sm:mt-6 sm:text-2xl">
                 One structured workspace
               </p>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
                 Documents, records and reviews, side by side.
               </p>
             </motion.div>

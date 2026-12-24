@@ -8,6 +8,37 @@ import portraitOne from "@/assets/12.png";
 import portraitTwo from "@/assets/13.png";
 import portraitThree from "@/assets/14.png";
 
+export const siteUrl = "https://dokuvera.net";
+
+type SeoOptions = {
+  title: string;
+  description: string;
+  path: string;
+  keywords: string;
+};
+
+export function seoHead({ title, description, path, keywords }: SeoOptions) {
+  const url = `${siteUrl}${path}`;
+
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { name: "keywords", content: keywords },
+      { name: "robots", content: "index, follow" },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
+      { property: "og:site_name", content: "Dokuvera" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+    ],
+    links: [{ rel: "canonical", href: url }],
+  };
+}
+
 export const navLinks = [
   { label: "Home", hash: "top" },
   { label: "Features", hash: "features" },
